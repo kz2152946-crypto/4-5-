@@ -1,0 +1,28 @@
+package org.misis.tp.ikn.laba4;
+
+public class Goblin extends Enemy {
+
+    private GameLogger logger;
+
+    public Goblin() {
+        this.logger = GameLogger.getInstance();
+        this.name = "Гоблин";
+        this.health = 50;
+        this.damage = 10;
+    }
+
+    @Override
+    public void takeDamage(int damage) {
+        logger.log(String.format("%s получает %d урона!", name, damage));
+        health -= damage;
+        if (health > 0)
+            logger.log(String.format("У %s осталось %d здоровья", name, health));
+    }
+
+    @Override
+    public void attack(PlayableCharacter player) {
+        logger.log(String.format("%s атакует %s!", name, player.getName()));
+        player.takeDamage(damage);
+    }
+
+}
